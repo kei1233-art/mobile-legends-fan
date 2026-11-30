@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobile Legends: Bang Bang – Project Website</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#f3f6fd;--surface:#fff;--ink:#0b1530;--muted:#51608a;--blue:#1f4fd8;--gold:#b8860b;--line:#d5def5;--hero:#0b1530;--hero-ink:#eaf0ff;--map-a:#1b3a8f;--map-b:#7a1f2b;--map-land:#17306f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070d20;--surface:#101a38;--ink:#eaf0ff;--muted:#9aa9d3;--blue:#6f93ff;--gold:#e8b84a;--line:#22305e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070d20;--surface:#101a38;--ink:#eaf0ff;--muted:#9aa9d3;--blue:#6f93ff;--gold:#e8b84a;--line:#22305e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Rajdhani,"Arial Narrow",sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;align-items:center;padding:10px 20px;background:var(--hero);overflow-x:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:10}
+nav b{font:700 20px Rajdhani,sans-serif;color:#e8b84a;margin-right:auto;white-space:nowrap}
+nav a{color:var(--hero-ink);text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap;font-size:14px}
+nav a:hover{background:#ffffff22}
+.hero{background:var(--hero);color:var(--hero-ink);padding:56px 20px 40px}
+.wrap{max-width:1040px;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:700}
+.hero p{color:#b9c6ee;max-width:46ch}
+.btn{display:inline-block;margin-top:12px;background:#e8b84a;color:#0b1530;font-weight:500;padding:11px 20px;border-radius:8px;text-decoration:none}
+svg.map{width:100%;height:auto;max-height:340px}
+.lane{cursor:pointer;stroke-width:16;stroke-linecap:round;fill:none;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.lane:hover,.lane.on{opacity:1;stroke-width:22}
+#laneInfo{min-height:52px;margin:6px 0 0;font-size:15px;color:#cfdaff}
+section{padding:56px 20px}
+section h2{font-size:clamp(30px,5vw,44px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fact{border-left:4px solid var(--blue);background:var(--surface);padding:14px 16px}
+.fact b{display:block;font:700 22px Rajdhani,sans-serif}
+.fact span{color:var(--muted);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{font:inherit;font-size:14px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+#heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.h{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;border-top:5px solid var(--c)}
+.h h3{font-size:24px}.h small{color:var(--muted)}
+.h p{margin:6px 0 0;font-size:14px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.role{background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:10px}
+.role h3{font-size:24px;color:var(--c)}
+.role p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.ranks{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ranks li{list-style:none;flex:1 1 130px;padding:14px 10px;text-align:center;background:var(--surface);border-right:1px solid var(--line);font-family:Rajdhani,sans-serif;font-weight:700;font-size:18px}
+.ranks{padding:0;margin:0}
+.ranks li:nth-child(n+8){color:var(--gold)}
+.steps{max-width:62ch}
+.steps div{border-left:3px solid var(--blue);padding:0 0 18px 16px}
+footer{background:var(--hero);color:#9aa9d3;padding:28px 20px;font-size:14px;text-align:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigasi utama"><b>MLBB</b><a href="#tentang">Tentang</a><a href="#peta">Peta</a><a href="#role">Role</a><a href="#hero">Hero</a><a href="#rank">Rank</a><a href="#esports">Esports</a></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>Mobile Legends: Bang Bang</h1>
+<p>Game MOBA 5 lawan 5 di ponsel buatan Moonton. Pilih hero, kuasai lane, dan hancurkan base musuh sebelum mereka menghancurkan base kalian.</p>
+<a class="btn" href="#peta">Jelajahi peta</a>
+</div>
+<div>
+<svg class="map" viewBox="0 0 400 300" role="img" aria-label="Peta Land of Dawn dengan tiga lane">
+<rect x="4" y="4" width="392" height="292" rx="18" fill="var(--map-land)"/>
+<circle cx="60" cy="240" r="34" fill="#2f66ff"/><circle cx="340" cy="60" r="34" fill="#d8404f"/>
+<path class="lane" id="l-gold" d="M60 240 L60 60 L340 60" stroke="#e8b84a" tabindex="0" role="button" aria-label="Gold lane"/>
+<path class="lane" id="l-mid" d="M60 240 L340 60" stroke="#7fd0ff" tabindex="0" role="button" aria-label="Mid lane"/>
+<path class="lane" id="l-exp" d="M60 240 L340 240 L340 60" stroke="#ff8a5c" tabindex="0" role="button" aria-label="EXP lane"/>
+<text x="60" y="244" fill="#fff" font-size="12" text-anchor="middle" font-weight="700">BASE</text>
+<text x="340" y="64" fill="#fff" font-size="12" text-anchor="middle" font-weight="700">BASE</text>
+<text x="200" y="168" fill="#cfdaff" font-size="11" text-anchor="middle">Jungle</text>
+</svg>
+<p id="laneInfo" aria-live="polite">Klik salah satu lane pada peta untuk melihat fungsinya.</p>
+</div></div></header>
+
+<section id="tentang"><div class="wrap">
+<h2>Tentang game</h2>
+<p class="lead">Mobile Legends: Bang Bang (MLBB) adalah game Multiplayer Online Battle Arena yang dikembangkan Moonton dan dirilis pada 2016. Dua tim beranggotakan lima pemain bertarung di medan perang Land of Dawn.</p>
+<div class="facts">
+<div class="fact"><b>Moonton</b><span>Pengembang game</span></div>
+<div class="fact"><b>5 vs 5</b><span>Format pertandingan</span></div>
+<div class="fact"><b>3 lane</b><span>Gold, mid, dan EXP</span></div>
+<div class="fact"><b>10–20 menit</b><span>Kisaran durasi satu match</span></div>
+</div></div></section>
+
+<section id="peta" style="background:var(--surface)"><div class="wrap">
+<h2>Cara bermain</h2>
+<p class="lead">Tujuan utamanya satu: hancurkan base musuh.</p>
+<div class="steps">
+<div><b>Pilih hero dan emblem.</b><br>Setiap hero punya skill unik. Emblem dan spell tambahan menyesuaikan gaya bermain.</div>
+<div><b>Masuk ke lane.</b><br>Tim menyebar ke tiga lane, sementara satu pemain biasanya mengambil jungle untuk farming monster.</div>
+<div><b>Kumpulkan gold dan level.</b><br>Bunuh minion, creep, dan hero musuh untuk membeli item.</div>
+<div><b>Ambil objektif.</b><br>Turret, Turtle, dan Lord memberi keuntungan besar untuk mendorong ke base lawan.</div>
+</div></div></section>
+
+<section id="role"><div class="wrap">
+<h2>Role hero</h2>
+<p class="lead">Susunan tim yang seimbang biasanya memadukan beberapa role berikut.</p>
+<div class="roles">
+<div class="role" style="--c:#2f8f5b"><h3>Tank</h3><p>Menahan serangan, membuka pertarungan, dan melindungi rekan satu tim.</p></div>
+<div class="role" style="--c:#d8602f"><h3>Fighter</h3><p>Seimbang antara bertahan dan menyerang, kuat di pertarungan jarak dekat.</p></div>
+<div class="role" style="--c:#8a3fd0"><h3>Assassin</h3><p>Lincah dan mematikan, menargetkan hero rapuh di barisan belakang.</p></div>
+<div class="role" style="--c:#2f7fd8"><h3>Mage</h3><p>Menggunakan skill dengan damage sihir dan kontrol area.</p></div>
+<div class="role" style="--c:#c99a1a"><h3>Marksman</h3><p>Damage fisik jarak jauh yang makin kuat di late game.</p></div>
+<div class="role" style="--c:#d0407f"><h3>Support</h3><p>Memberi heal, buff, dan kontrol agar tim tetap hidup dan unggul.</p></div>
+</div></div></section>
+
+<section id="hero" style="background:var(--surface)"><div class="wrap">
+<h2>Hero populer</h2>
+<p class="lead">Beberapa hero yang sering dijumpai. Pilih role untuk menyaring daftar.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Filter role"></div>
+<div id="heroes"></div>
+</div></section>
+
+<section id="rank"><div class="wrap">
+<h2>Tingkatan rank</h2>
+<p class="lead">Mode ranked membawa pemain naik tangga dari yang terendah ke tertinggi.</p>
+<ol class="ranks" id="ranks"></ol>
+</div></section>
+
+<section id="esports" style="background:var(--surface)"><div class="wrap">
+<h2>Esports</h2>
+<p class="lead">MLBB punya skena kompetitif yang besar, terutama di Asia Tenggara. Liga regional seperti MPL Indonesia dan MPL Philippines menjadi jalur menuju turnamen dunia M-Series, tempat tim terbaik memperebutkan gelar juara dunia.</p>
+<div class="facts">
+<div class="fact"><b>MPL</b><span>Liga profesional regional</span></div>
+<div class="fact"><b>M-Series</b><span>Kejuaraan dunia MLBB</span></div>
+<div class="fact"><b>MSC</b><span>Turnamen antarnegara Asia Tenggara</span></div>
+</div></div></section>
+
+<footer>Project website penggemar. Mobile Legends: Bang Bang adalah merek dagang Moonton.</footer>
+
+<script>
+var heroes=[["Tigreal","Tank","Membuka war dengan skill kontrol massal."],["Franco","Tank","Menarik target dengan kait andalannya."],["Khufra","Tank","Mengunci hero lincah dengan skill pengganggu."],["Zilong","Fighter","Cepat, lincah, dan kuat dengan serangan beruntun."],["Chou","Fighter","Kombinasi tendangan yang sulit ditebak."],["Balmond","Fighter","Bertahan lama dan mengamuk di kerumunan."],["Alucard","Fighter","Sustain kuat berkat lifesteal."],["Gusion","Assassin","Berpindah posisi dengan cepat untuk burst damage."],["Lancelot","Assassin","Lincah menghindar sambil menyerang."],["Hayabusa","Assassin","Menyerang dari bayangan dengan skill jarak jauh."],["Eudora","Mage","Burst sihir listrik dalam sekejap."],["Kagura","Mage","Payung sihir yang menuntut kontrol cermat."],["Lunox","Mage","Beralih antara cahaya dan kegelapan."],["Layla","Marksman","Tembakan jarak jauh dengan damage tinggi."],["Miya","Marksman","Serangan beruntun yang makin ganas di late game."],["Granger","Marksman","Peluru berdaya hancur besar dengan bantuan skill."],["Angela","Support","Menempel pada rekan untuk heal dan perlindungan."],["Estes","Support","Penyembuh andalan yang menopang tim."],["Rafaela","Support","Memberi heal dan kontrol area di medan tempur."]];
+var colors={Tank:"#2f8f5b",Fighter:"#d8602f",Assassin:"#8a3fd0",Mage:"#2f7fd8",Marksman:"#c99a1a",Support:"#d0407f"};
+var cur="Semua";
+function render(){var out="";heroes.forEach(function(h){if(cur=="Semua"||cur==h[1]){out+='<div class="h" style="--c:'+colors[h[1]]+'"><h3>'+h[0]+'</h3><small>'+h[1]+'</small><p>'+h[2]+'</p></div>'}});document.getElementById("heroes").innerHTML=out;
+Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.setAttribute("aria-pressed",b.textContent==cur)})}
+var tabs=document.getElementById("tabs");
+["Semua"].concat(Object.keys(colors)).forEach(function(r){var b=document.createElement("button");b.textContent=r;b.onclick=function(){cur=r;render()};tabs.appendChild(b)});
+render();
+var ranks=["Warrior","Elite","Master","Grandmaster","Epic","Legend","Mythic","Mythical Honor","Mythical Glory","Mythical Immortal"];
+document.getElementById("ranks").innerHTML=ranks.map(function(r){return"<li>"+r+"</li>"}).join("");
+var info={"l-gold":"Gold lane: tempat marksman dan support mengumpulkan gold agar kuat di late game.","l-mid":"Mid lane: jalur terpendek, biasanya dijaga mage atau assassin yang cepat berpindah membantu lane lain.","l-exp":"EXP lane: dijaga fighter atau tank yang mengejar level untuk bertarung satu lawan satu."};
+Object.keys(info).forEach(function(id){var el=document.getElementById(id);function pick(){document.querySelectorAll(".lane").forEach(function(l){l.classList.remove("on")});el.classList.add("on");document.getElementById("laneInfo").textContent=info[id]}el.addEventListener("click",pick);el.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();pick()}})});
+</script>
+</body>
+</html>
